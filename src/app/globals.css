@@ -1,8 +1,10 @@
 @import "tailwindcss";
+/* @import "tailwindcss/preflight"; */
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #868686;
+  --foreground: #636363;
 }
 
 @theme inline {
@@ -14,13 +16,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #666666;
+    --foreground: #b8b8b8;
   }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-500)transparent;
+  outline: none;
+  transition: color .25s,background-color .25s,border-color .25s,opacity .25s,outline-color .25s;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
 }
